@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Camisas - Retro Store</title>
+    <link href="https://fonts.cdnfonts.com/css/8bit-wonder" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="filtroMenu" class="filtro-menu">
+        <a href="javascript:void(0)" class="fechar-filtro" onclick="fecharFiltro()">&times;</a>
+        <h2>⚙️ Filtros</h2>
+        <p class="reset-filtro pixel-btn" onclick="aplicarFiltros('TODOS')">🔄Todos</p>
+        
+        <div class="opcoes-filtro" id="opcoesFiltroContainer">
+            </div>
+    </div>
+    
+    <div id="overlay" class="overlay" onclick="fecharFiltro()"></div>
+
+    <header>
+        <h1>🏆 Meu Catálogo de Camisas 8-Bit 💾</h1>
+        <div class="barra-ferramentas">
+            <input type="text" id="barraPesquisa" placeholder="BUSCAR (Time, Liga...)" onkeyup="filtrarCatalogo()" class="pixel-input">
+            
+            <button class="pixel-btn btn-filtro" onclick="abrirFiltro()">
+                ☰ FILTRAR
+            </button>
+        </div>
+        <div class="main-header">
+    <div class="busca-container">
+        </div>
+
+    <div id="statusFiltroContainer" class="status-filtro-container">
+        </div>
+</div>
+
+<main class="content-wrapper">
+    </main>
+    </header>
+
+    <main class="content-wrapper">
+    <div id="mensagemVazio" class="mensagem-vazio oculto">
+        <h2>🚫 Nada Encontrado!</h2>
+        <p>Parece que não temos camisas que correspondam à sua busca ou filtro. Tente um termo diferente.</p>
+        <button class="pixel-btn" onclick="limparBuscaEFiltro()">Limpar Busca e Filtros</button>
+    </div>
+    
+    <div id="catalogoContainer" class="catalogo">
+        </div>
+</main>
+
+    <div id="camisaModal" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar-modal" onclick="fecharModal()">&times;</span>
+            <h2 id="modalNome"></h2>
+            
+            <div class="modal-imagens">
+                </div>
+
+            <a href="#" class="btn-direct pixel-btn" id="modalBtnDirect" target="_blank">
+                ⚔️ Quero Essa! (Direct IG)
+            </a>
+            
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Retro Store. Todos os direitos reservados. Feito com amor e pixels.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

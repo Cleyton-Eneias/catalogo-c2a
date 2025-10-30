@@ -1,0 +1,372 @@
+/* Definição da fonte pixelada para todo o corpo */
+body {
+    font-family: '8BIT WONDER', sans-serif;
+    background-color: #1a1a1a;
+    color: #00ff00; /* Cor de texto que lembra telas antigas */
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    transition: margin-left .5s; /* Transição para empurrar o conteúdo ao abrir o filtro */
+}
+
+/* Garante que o conteúdo principal se mova */
+main {
+    transition: margin-left .5s;
+}
+
+header {
+    background-color: #333;
+    padding: 20px 10px;
+    border-bottom: 5px solid #00ff00;
+}
+
+h1 {
+    font-size: 1.5em;
+    text-shadow: 2px 2px #000;
+}
+
+/* --- Barra de Ferramentas (Pesquisa e Filtro) --- */
+.barra-ferramentas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pixel-input {
+    font-family: '8BIT WONDER', sans-serif;
+    padding: 8px;
+    border: 3px solid #00ff00;
+    background-color: #222;
+    color: #00ff00;
+    box-shadow: 4px 4px 0 #000;
+    width: 60%;
+    max-width: 400px;
+}
+
+.pixel-btn {
+    font-family: '8BIT WONDER', sans-serif;
+    cursor: pointer;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap; /* Evita quebra de linha em botões pequenos */
+}
+
+.btn-filtro {
+    background-color: #0099ff;
+    color: #1a1a1a;
+    padding: 8px 15px;
+}
+
+.btn-filtro:hover {
+    background-color: #55bbff;
+    box-shadow: 6px 6px 0 #ff00ff;
+}
+
+/* --- Menu Lateral de Filtro (Off-Canvas) --- */
+
+.filtro-menu {
+    height: 100%;
+    width: 0; /* Começa fechado */
+    position: fixed;
+    z-index: 2000; /* Acima de tudo */
+    top: 0;
+    left: 0;
+    background-color: #333;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    border-right: 5px solid #00ff00;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+    text-align: left;
+}
+
+.filtro-menu h2 {
+    padding: 8px 8px 8px 32px;
+    font-size: 1.2em;
+    border-bottom: 2px solid #00ff00;
+    margin-top: 0;
+}
+
+.fechar-filtro {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    color: #ff0000;
+    text-decoration: none;
+}
+
+.overlay {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1500;
+    top: 0;
+    left: 0;
+    background-color: rgba(0,0,0,0.7);
+    transition: 0.5s;
+}
+
+/* Botões de Filtro */
+.opcoes-filtro button {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+    padding: 10px;
+    background-color: #444;
+    color: #00ff00;
+    border: 3px solid #00ff00;
+    box-shadow: 4px 4px 0 #000;
+    font-size: 0.9em;
+}
+
+.opcoes-filtro button:hover, .opcoes-filtro button.ativo {
+    background-color: #00ff00;
+    color: #1a1a1a;
+    box-shadow: 4px 4px 0 #ff00ff;
+}
+
+.reset-filtro {
+    width: 80%;
+    margin: 20px auto;
+    padding: 10px;
+    background-color: #ff00ff;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+/* --- Estilo do Catálogo (Grid) --- */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.produto-card {
+    /* ... (Mantenha o estilo do card) ... */
+    background-color: #444;
+    padding: 15px;
+    border: 3px solid #00ff00;
+    box-shadow: 6px 6px 0 #000;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s; /* Adicionado opacity */
+}
+
+/* Esconde produtos que não correspondem ao filtro/busca */
+.produto-card.oculto {
+    display: none;
+}
+
+.produto-card img {
+    /* ... (Mantenha o estilo da imagem no card) ... */
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 10px;
+    border: 1px solid #555;
+}
+
+.btn-direct {
+    /* ... (Mantenha o estilo do botão Direct) ... */
+    display: block;
+    padding: 10px 15px;
+    margin-top: 15px;
+    text-decoration: none;
+    font-size: 0.9em;
+    color: #1a1a1a;
+    background-color: #ff00ff; 
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    text-align: center;
+}
+
+/* --- Modal Styles --- */
+
+.modal {
+    /* ... (Mantenha o estilo do modal) ... */
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+}
+
+/* Garante que o carrossel de miniaturas tenha SCROLL HORIZONTAL */
+.miniaturas {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto; /* PERMITE A ROLAGEM HORIZONTAL */
+    padding: 5px 0;
+    /* Adiciona um efeito de sombra/borda para indicar que há rolagem */
+    border-top: 2px dashed #00ff00; 
+    border-bottom: 2px dashed #00ff00; 
+    padding: 10px 5px;
+    justify-content: flex-start; /* Alinha as miniaturas à esquerda */
+}
+
+.miniatura {
+    /* Garante que a miniatura tenha um tamanho fixo para forçar a rolagem */
+    min-width: 80px; 
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid #555;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+/* --- Responsividade (Ajustes para Mobile) --- */
+@media (max-width: 768px) {
+    .filtro-menu {
+        width: 80%; /* Ocupa mais espaço em telas pequenas */
+    }
+    
+    .barra-ferramentas {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .pixel-input {
+        width: 90%;
+    }
+    
+    .btn-filtro {
+        width: 90%;
+    }
+}
+
+#imagemPrincipalModal {
+    width: 100%; /* Garante que ela ocupe a largura disponível */
+    height: auto; /* Mantém a proporção da imagem */
+    max-height: 80vh; /* Ajusta para 80% da altura da viewport (tela visível) */
+    object-fit: contain; /* Garante que a imagem inteira seja visível, sem cortar */
+    border: 3px solid #00ff00;
+    margin-bottom: 10px;
+    display: block; /* Garante que as margens funcionem corretamente */
+    margin-left: auto; /* Centraliza a imagem se ela for mais estreita que 100% */
+    margin-right: auto; /* Centraliza a imagem se ela for mais estreita que 100% */
+}
+.modal-conteudo {
+    background-color: #333;
+    margin: 5% auto; /* Ajustei a margem superior para ficar mais centralizado */
+    padding: 20px;
+    border: 5px solid #00ff00;
+    width: 90%; 
+    max-width: 800px; /* <--- Aumentei um pouco para fotos de alta resolução, mas mantenha controlado */
+    box-shadow: 8px 8px 0 #000;
+    position: relative;
+    box-sizing: border-box; /* Garante que padding não estoure a largura */
+}
+
+/* --- Estilo do botão X de Fechar Modal --- */
+.fechar-modal {
+    /* Posição */
+    position: absolute; /* Garantir que ele flutue dentro do modal-conteudo */
+    top: 5px; /* Ajuste para descer um pouco, já estava no HTML com 0, mas o CSS original tinha 25px */
+    right: 15px; /* Mais espaço da borda */
+
+    /* Aparência */
+    color: #ff0000; /* Vermelho vibrante, cor de erro ou fechar */
+    font-size: 2.5em; /* Tamanho grande para destaque (pode usar 35px ou 2.5em) */
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 3px 3px 0 #000; /* Sombra preta forte para efeito pixelado/3D */
+    transition: color 0.2s, transform 0.2s; /* Adiciona transição para o hover */
+    line-height: 1; /* Ajusta a altura da linha para que o "X" fique centralizado verticalmente */
+}
+
+/* Efeito ao passar o mouse (Hover) */
+.fechar-modal:hover,
+.fechar-modal:focus {
+    color: #ffff00; /* Amarelo/Ciano brilhante para indicar interação */
+    text-decoration: none;
+    transform: scale(1.1); /* Um pequeno "zoom" no botão */
+}
+
+/* --- Estilo da Mensagem de Vazio/Erro --- */
+.mensagem-vazio {
+    padding: 50px 20px;
+    margin: 50px auto;
+    max-width: 600px;
+    background-color: #444;
+    border: 5px solid #ff0000; /* Borda de erro/alerta */
+    box-shadow: 8px 8px 0 #000;
+    color: #ff0000; /* Texto de alerta */
+    text-align: center;
+}
+
+.mensagem-vazio h2 {
+    font-size: 1.5em;
+    margin-top: 0;
+    text-shadow: 2px 2px #000;
+}
+
+.mensagem-vazio p {
+    color: #00ff00; /* Mensagem informativa verde */
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.mensagem-vazio button {
+    background-color: #ff00ff; /* Botão chamativo */
+    color: #1a1a1a;
+    padding: 10px 20px;
+}
+
+/* Classe para ocultar (já estava no código original, mas é bom garantir) */
+.oculto {
+    display: none !important;
+}
+
+/* --- Status do Filtro Ativo --- */
+.status-filtro-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px; /* Garante altura mesmo sem conteúdo */
+    margin: 10px 0;
+    padding: 5px;
+    background-color: #1a1a1a; 
+    border: 2px dashed #00ff00; /* Borda estilizada para destaque */
+    box-shadow: 4px 4px 0 #000;
+    flex-wrap: wrap; /* Permite que os tags quebrem linha se houver muitos */
+}
+
+.status-filtro-tag {
+    background-color: #ff00ff; /* Cor de destaque para o filtro */
+    color: #1a1a1a;
+    font-size: 0.9em;
+    font-weight: bold;
+    padding: 4px 8px;
+    margin: 5px;
+    cursor: pointer; /* Indica que pode ser clicado para remover */
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0 #000;
+    transition: background-color 0.2s;
+    text-transform: uppercase;
+}
+
+.status-filtro-tag:hover {
+    background-color: #ffff00;
+}
+
+/* Estilo para quando não há filtro */
+.status-filtro-container:empty:before {
+    content: "FILTROS: NENHUM ATIVO (MOSTRANDO TODOS)";
+    color: #00ff00; 
+    font-size: 0.8em;
+}
